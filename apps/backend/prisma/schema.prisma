@@ -1,0 +1,36 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model UserMapping {
+  id             String   @id @default(uuid())
+  githubUserId   Int      @unique
+  githubUsername String
+  did            String   @unique
+  isVerified     Boolean  @default(false)
+  lastVerifiedAt DateTime?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model VerificationSession {
+  id               String   @id @default(uuid())
+  did              String
+  githubUsername   String
+  githubUserId     Int
+  repoFullName     String
+  pullRequestNum   Int
+  checkRunId       BigInt
+  status           String   @default("PENDING") // PENDING, SUCCESS, FAILED
+  presentationReq  String?  // Could store the state/request ID of Heka
+  createdAt        DateTime @default(now())
+  expiresAt        DateTime
+}
