@@ -1,4 +1,4 @@
-# 🛡️ Decentralized Contributor Identity Verification
+# Decentralized Contributor Identity Verification
 
 A GitHub App that enforces **decentralized identity (DID) verification** on pull requests using the [Heka Identity Platform](https://github.com/hiero-ledger/heka-identity-platform). Instead of relying on email-based trust, contributors prove their identity by presenting a **Verifiable Credential** from a self-sovereign wallet — mitigating impersonation and supply-chain risks in open-source projects.
 
@@ -11,7 +11,7 @@ A GitHub App that enforces **decentralized identity (DID) verification** on pull
 2. The **GitHub App** (Probot) receives the webhook and creates an `in_progress` **Check Run**, linking to a verification page.
 3. The contributor visits the **verification frontend** and scans a **QR code** with their **Heka Wallet**.
 4. The wallet presents a **Verifiable Credential** via the **OID4VP** protocol to the Heka Identity Service.
-5. On successful verification, the backend marks the Check Run as ✅ **success** and caches the contributor's DID for future PRs.
+5. On successful verification, the backend marks the Check Run as **success** and caches the contributor's DID for future PRs.
 
 ---
 
