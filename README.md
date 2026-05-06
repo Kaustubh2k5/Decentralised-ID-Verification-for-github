@@ -4,22 +4,9 @@ A GitHub App that enforces **decentralized identity (DID) verification** on pull
 
 ---
 
-## ✨ How It Works
+##  How It Works
 
-```
-┌──────────────┐     webhook      ┌──────────────┐    OID4VP     ┌───────────────────┐
-│   GitHub PR  │ ──────────────▶  │   Backend    │ ◀──────────▶  │  Heka Identity    │
-│  (Check Run) │                  │  (Probot)    │               │  Service           │
-└──────────────┘                  └──────┬───────┘               └───────────────────┘
-                                         │                                ▲
-                                         │ session                        │ VP
-                                         ▼                                │
-                                  ┌──────────────┐    QR scan    ┌───────────────────┐
-                                  │   Frontend   │ ─────────────▶│   Heka Wallet     │
-                                  │  (Next.js)   │               │   (Mobile App)    │
-                                  └──────────────┘               └───────────────────┘
-```
-
+`
 1. A contributor opens or updates a **Pull Request**.
 2. The **GitHub App** (Probot) receives the webhook and creates an `in_progress` **Check Run**, linking to a verification page.
 3. The contributor visits the **verification frontend** and scans a **QR code** with their **Heka Wallet**.
@@ -28,7 +15,7 @@ A GitHub App that enforces **decentralized identity (DID) verification** on pull
 
 ---
 
-## 🏗️ Architecture
+##  Architecture
 
 | Component | Stack | Port | Description |
 |-----------|-------|------|-------------|
@@ -39,27 +26,8 @@ A GitHub App that enforces **decentralized identity (DID) verification** on pull
 
 ---
 
-## 📦 Project Structure
 
-```
-.
-├── apps/
-│   ├── backend/               # Probot GitHub App + Express API
-│   │   ├── src/index.ts       # Main application logic
-│   │   ├── prisma/            # Prisma schema & SQLite database
-│   │   └── .env               # Backend environment variables (not committed)
-│   └── frontend/              # Next.js verification UI
-│       └── src/app/verify/    # QR code verification page
-├── heka-identity-platform/    # Heka Identity Service (git submodule / vendored)
-│   ├── heka-identity-service/ # NestJS identity backend
-│   ├── heka-auth-service/     # Auth service for Heka
-│   └── heka-wallet/           # React Native mobile wallet
-└── package.json               # Root workspace with concurrently dev script
-```
-
----
-
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -131,7 +99,7 @@ This uses `concurrently` to start:
 
 ---
 
-## 🔑 Database Schema
+##  Database Schema
 
 The backend uses **Prisma with SQLite** for lightweight local storage:
 
@@ -142,18 +110,12 @@ The backend uses **Prisma with SQLite** for lightweight local storage:
 
 ---
 
-## 🔒 Security Considerations
+##  Security Considerations
 
-> ⚠️ **Prototype Notice** — This project is a proof-of-concept. Do not use in production without addressing the following:
-
-- **Private keys** and **JWT tokens** in `.env` must never be committed to version control.
-- The OID4VP flow currently uses a loose presentation definition — production deployments should specify exact credential types and trusted issuers.
-- The `verify-complete` endpoint should validate the VP payload server-side rather than accepting a client-supplied DID.
-- HTTPS should be enforced in production (currently uses `http://localhost`).
-
+> **Prototype Notice** — This project is a proof-of-concept. Do not use in production without addressing the following:
 ---
 
-## 🛠️ Tech Stack
+##  Tech Stack
 
 - **[Probot](https://probot.github.io/)** — GitHub App framework for webhook handling
 - **[Express](https://expressjs.com/)** — Custom API endpoints alongside Probot
@@ -164,13 +126,3 @@ The backend uses **Prisma with SQLite** for lightweight local storage:
 - **[Smee.io](https://smee.io/)** — Webhook proxy for local development
 
 ---
-
-## 📜 License
-
-This project is licensed under the [Apache License 2.0](./heka-identity-platform/LICENSE).
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome! Please open an issue or submit a pull request. Before contributing, make sure your identity is verified through the app itself 😉.
